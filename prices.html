@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarifs & Rentabilité | AutoÉcole Pro</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Inter', 'sans-serif'], /* Gardons Inter pour tout pour rester minimaliste */
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed', /* Purple Principal */
+                            700: '#6d28d9',
+                            800: '#5b21b6', 
+                            900: '#4c1d95', 
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+        body { -webkit-font-smoothing: antialiased; }
+        .glass-nav { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(226, 232, 240, 0.6); }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f8fafc; }
+        ::-webkit-scrollbar-thumb { background: #8b5cf6; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-white text-slate-800 font-sans selection:bg-brand-500 selection:text-white" x-data="{ scrolled: false, mobileMenuOpen: false }" @scroll.window="scrolled = (window.pageYOffset > 50)">
+
+    <nav x-data="{ mobileMenuOpen: false, scrolled: false }" 
+         @scroll.window="scrolled = (window.pageYOffset > 50)"
+         class="glass-nav fixed w-full top-0 z-50 transition-all duration-300" 
+         :class="{ 'py-2 shadow-sm': scrolled, 'py-4': !scrolled }">
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center transition-all duration-300" :class="{ 'h-14': scrolled, 'h-16': !scrolled }">
+                
+                <div class="flex items-center gap-2 cursor-pointer" @click="window.scrollTo(0,0)">
+                    <i class="ph-fill ph-steering-wheel text-4xl text-brand-600"></i>
+                    <span class="font-extrabold text-2xl text-slate-900 tracking-tight">AutoÉcole<span class="text-brand-600">Pro</span></span>
+                </div>
+                
+                <div class="hidden lg:flex space-x-6 xl:space-x-8 items-center">
+                    <a href="index.html" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Accueil</a>
+                    <a href="functionality.html" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Fonctionnalités</a>
+                    <a href="why-us.html" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">À propos</a>
+                    <a href="prices.html" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Tarifs</a>
+                    <a href="faq.html" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">FAQ</a>
+                    <a href="contact.html" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Contact</a>
+                </div>
+
+                <div class="hidden lg:flex items-center space-x-4">
+                    <a href="contact.html" class="text-sm font-bold text-slate-600 hover:text-brand-600 transition-colors">Connexion</a>
+                    <a href="contact.html" class="bg-brand-600 text-white px-6 py-2.5 rounded-xl text-sm font-bold hover:bg-brand-700 shadow-lg shadow-brand-500/20 transition-all hover:-translate-y-0.5">Réserver une démo</a>
+                </div>
+
+                <div class="lg:hidden flex items-center">
+                    <button @click="mobileMenuOpen = !mobileMenuOpen" class="text-slate-600 focus:outline-none hover:text-brand-600 transition-colors">
+                        <i class="ph ph-list text-3xl" x-show="!mobileMenuOpen"></i>
+                        <i class="ph ph-x text-3xl" x-show="mobileMenuOpen" x-cloak></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div x-show="mobileMenuOpen" 
+             x-transition:enter="transition ease-out duration-200"
+             x-transition:enter-start="opacity-0 -translate-y-4"
+             x-transition:enter-end="opacity-100 translate-y-0"
+             x-transition:leave="transition ease-in duration-150"
+             x-transition:leave-start="opacity-100 translate-y-0"
+             x-transition:leave-end="opacity-0 -translate-y-4"
+             class="lg:hidden bg-white border-t border-slate-100 absolute w-full shadow-2xl origin-top" 
+             x-cloak>
+            
+            <div class="px-4 pt-4 pb-6 space-y-1">
+                <a @click="mobileMenuOpen = false" href="index.html" class="block px-4 py-3 text-base font-bold text-slate-700 hover:bg-brand-50 hover:text-brand-600 rounded-xl transition-colors">Accueil</a>
+                <a @click="mobileMenuOpen = false" href="functionality.html" class="block px-4 py-3 text-base font-bold text-slate-700 hover:bg-brand-50 hover:text-brand-600 rounded-xl transition-colors">Fonctionnalités</a>
+                <a @click="mobileMenuOpen = false" href="why-us.html" class="block px-4 py-3 text-base font-bold text-slate-700 hover:bg-brand-50 hover:text-brand-600 rounded-xl transition-colors">À propos</a>
+                <a @click="mobileMenuOpen = false" href="prices.html" class="block px-4 py-3 text-base font-bold text-slate-700 hover:bg-brand-50 hover:text-brand-600 rounded-xl transition-colors">Tarifs</a>
+                <a @click="mobileMenuOpen = false" href="faq.html" class="block px-4 py-3 text-base font-bold text-slate-700 hover:bg-brand-50 hover:text-brand-600 rounded-xl transition-colors">FAQ</a>
+                <a @click="mobileMenuOpen = false" href="contact.html" class="block px-4 py-3 text-base font-bold text-slate-700 hover:bg-brand-50 hover:text-brand-600 rounded-xl transition-colors">Contact</a>
+                
+                <div class="border-t border-slate-100 my-4"></div>
+                
+                <a href="contact.html" class="block px-4 py-3 text-base font-bold text-slate-700 hover:bg-brand-50 hover:text-brand-600 rounded-xl transition-colors">Connexion</a>
+                <a href="contact.html" class="block w-full text-center bg-brand-600 text-white px-6 py-4 mt-2 rounded-xl font-bold shadow-lg shadow-brand-500/30 active:scale-95 transition-transform">Réserver une démo</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="pt-32 pb-16 md:pt-44 md:pb-20 bg-slate-50 border-b border-slate-100 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h1 data-aos="fade-down" class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight mb-6 max-w-4xl mx-auto">
+                L'investissement le plus rentable <br>de votre <span class="text-brand-600">Auto-École.</span>
+            </h1>
+            <p data-aos="fade-up" data-aos-delay="100" class="text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed mb-6">
+                Une offre claire, en deux étapes. Amortie instantanément en évitant un seul impayé ou une seule amende de visite technique.
+            </p>
+        </div>
+    </section>
+
+    <section class="pb-24 pt-12 bg-white px-4 relative">
+        <div class="max-w-5xl mx-auto flex flex-col lg:flex-row justify-center gap-8 items-stretch relative z-10">
+            
+            <div class="w-full lg:w-1/2 bg-slate-50 border border-slate-200 rounded-[2.5rem] p-8 md:p-10 flex flex-col relative group hover:shadow-xl hover:border-brand-200 transition-all duration-300" data-aos="fade-right">
+                <div class="inline-block bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1 rounded-md uppercase tracking-wider mb-6 w-fit">1ère Étape</div>
+                <h3 class="text-2xl font-bold text-slate-900 mb-2">L'installation</h3>
+                <p class="text-slate-500 text-sm mb-6">Paiement unique au démarrage pour digitaliser votre présence.</p>
+                
+                <div class="mb-8">
+                    <div class="flex items-baseline gap-1"><span class="text-5xl font-black text-slate-900">Gratuit</div>
+                </div>
+
+                <div class="border-t border-slate-200 mb-6"></div>
+
+                <ul class="space-y-4 mb-8 flex-1">
+                    <li class="flex items-start gap-3 text-sm font-medium text-slate-700">
+                        <i class="ph-bold ph-check text-brand-500 text-lg mt-0.5"></i>Création du site web professionnel
+                    </li>
+                    <li class="flex items-start gap-3 text-sm font-medium text-slate-700">
+                        <i class="ph-bold ph-check text-brand-500 text-lg mt-0.5"></i>Design personnalisé à votre auto-école
+                    </li>
+                    <li class="flex items-start gap-3 text-sm font-medium text-slate-700">
+                        <i class="ph-bold ph-check text-brand-500 text-lg mt-0.5"></i>Création de votre base de données privée
+                    </li>
+                    <li class="flex items-start gap-3 text-sm font-medium text-slate-700">
+                        <i class="ph-bold ph-check text-brand-500 text-lg mt-0.5"></i>Configuration initiale du CRM
+                    </li>
+                    <li class="flex items-start gap-3 text-sm font-medium text-slate-700">
+                        <i class="ph-bold ph-check text-brand-500 text-lg mt-0.5"></i>Formation de votre secrétaire
+                    </li>
+                    <li class="flex items-start gap-3 text-sm font-medium text-slate-700">
+                        <i class="ph-bold ph-check text-brand-500 text-lg mt-0.5"></i>Import des données existantes
+                    </li>
+                    <li class="flex items-start gap-3 text-sm font-medium text-slate-700">
+                        <i class="ph-bold ph-check text-brand-500 text-lg mt-0.5"></i>Mise en ligne de la plateforme
+                    </li>
+                </ul>
+              </div>
+
+            <div class="w-full lg:w-1/2 bg-brand-900 text-white border-2 border-brand-500 rounded-[2.5rem] p-8 md:p-10 flex flex-col relative shadow-2xl shadow-brand-900/30 transform lg:-translate-y-4" data-aos="fade-left">
+                <div class="absolute -top-4 right-8 bg-white text-brand-600 text-xs font-bold px-4 py-2 rounded-lg uppercase tracking-widest shadow-lg">
+                    Le CRM
+                </div>
+                <div class="inline-block bg-brand-800 text-brand-100 text-xs font-bold px-3 py-1 rounded-md uppercase tracking-wider mb-6 w-fit border border-brand-700">2ème Étape</div>
+                
+                <h3 class="text-2xl font-bold mb-2">Licence Mensuelle</h3>
+                <p class="text-brand-200/80 text-sm mb-6">L'accès illimité à votre nouvel assistant digital.</p>
+                
+                <div class="mb-8">
+                    <div class="flex items-baseline gap-1"><span class="text-5xl font-black">1 499</span><span class="text-brand-300 font-bold text-lg">DH / mois</span></div>
+                </div>
+
+                <div class="border-t border-brand-800 mb-6"></div>
+
+                <ul class="space-y-4 mb-8 flex-1">
+                    <li class="flex items-start gap-3 text-sm font-medium text-brand-50">
+                        <i class="ph-bold ph-check text-brand-400 text-lg mt-0.5"></i>CRM Admin (Gérant & Secrétaire)
+                    </li>
+                    <li class="flex items-start gap-3 text-sm font-medium text-brand-50">
+                        <i class="ph-bold ph-check text-brand-400 text-lg mt-0.5"></i>Accès Mobile Illimitée pour les Moniteurs
+                    </li>
+                    <li class="flex items-start gap-3 text-sm font-medium text-brand-50">
+                        <i class="ph-bold ph-check text-brand-400 text-lg mt-0.5"></i>Gestion des Élèves et Dossiers
+                    </li>
+                    <li class="flex items-start gap-3 text-sm font-medium text-brand-50">
+                        <i class="ph-bold ph-check text-brand-400 text-lg mt-0.5"></i>Planning Automatique des Séances
+                    </li>
+                    <li class="flex items-start gap-3 text-sm font-medium text-brand-50">
+                        <i class="ph-bold ph-check text-brand-400 text-lg mt-0.5"></i>Gestion des Paiements et Impayés
+                    </li>
+                    <li class="flex items-start gap-3 text-sm font-medium text-brand-50">
+                        <i class="ph-bold ph-check text-brand-400 text-lg mt-0.5"></i>Tableau de bord avec statistiques de l'auto-école
+                    </li>
+                    <li class="flex items-start gap-3 text-sm font-medium text-brand-50">
+                        <i class="ph-bold ph-check text-brand-400 text-lg mt-0.5"></i>Alertes d'échéance de paiement
+                    </li>
+                    <li class="flex items-start gap-3 text-sm font-medium text-brand-50">
+                        <i class="ph-bold ph-check text-brand-400 text-lg mt-0.5"></i>Hébergement professionnel sécurisé
+                    </li>
+                    <li class="flex items-start gap-3 text-sm font-medium text-brand-50">
+                        <i class="ph-bold ph-check text-brand-400 text-lg mt-0.5"></i>Rapports mensuels de performance
+                    </li>
+                    <li class="flex items-start gap-3 text-sm font-medium text-brand-50">
+                        <i class="ph-bold ph-check text-brand-400 text-lg mt-0.5"></i>Nom de domaine personnalisé
+                    </li>
+                    <li class="flex items-start gap-3 text-sm font-medium text-brand-50">
+                        <i class="ph-bold ph-check text-brand-400 text-lg mt-0.5"></i>Maintenance et mises à jour incluses
+                    </li>
+                    <li class="flex items-start gap-3 text-sm font-medium text-brand-50">
+                        <i class="ph-bold ph-check text-brand-400 text-lg mt-0.5"></i>Sauvegardes cloud quotidiennes
+                    </li>
+                    <li class="flex items-start gap-3 text-sm font-medium text-brand-50">
+                        <i class="ph-bold ph-check text-brand-400 text-lg mt-0.5"></i>Référencement Google Local (SEO)
+                    </li>
+                    <li class="flex items-start gap-3 text-sm font-medium text-brand-50">
+                        <i class="ph-bold ph-check text-brand-400 text-lg mt-0.5"></i>Assistance technique rapide
+                    </li>
+                    <li class="flex items-start gap-3 text-sm font-medium text-brand-50">
+                        <i class="ph-bold ph-check text-brand-400 text-lg mt-0.5"></i>Protection et sécurité des données
+                    </li>
+                </ul>
+                <a href="contact.html" class="block w-full text-center bg-brand-600 text-white font-bold py-4 rounded-2xl hover:bg-brand-500 transition-all shadow-xl shadow-brand-600/20 active:scale-95">
+                    Démarrer l'expérience
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-20 md:py-24 bg-slate-50 border-t border-b border-slate-100">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="text-brand-600 font-extrabold tracking-widest uppercase text-xs mb-2 block">Démonstration par les chiffres</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Ce que vous coûte réellement l'absence de CRM</h2>
+                <p class="text-slate-600 max-w-xl mx-auto text-sm md:text-base">Gérer au papier ou à la mémoire semble gratuit, mais l'erreur humaine détruit vos bénéfices en silence.</p>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden" data-aos="fade-up">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[600px]">
+                        <thead>
+                            <tr class="bg-slate-950 text-white text-xs font-bold uppercase tracking-wider">
+                                <th class="p-5 md:p-6 w-5/12">Indicateur de Gestion</th>
+                                <th class="p-5 md:p-6 w-7/24 bg-red-950/40 text-red-400"><i class="ph-bold ph-x-circle inline mr-1"></i> Sans AutoÉcole Pro</th>
+                                <th class="p-5 md:p-6 w-7/24 bg-brand-950 text-brand-400"><i class="ph-bold ph-check-circle inline mr-1"></i> Avec AutoÉcole Pro</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-sm">
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="p-5 md:p-6 font-bold text-slate-900">Suivi des Tranches & Relances</td>
+                                <td class="p-5 md:p-6 text-slate-600 bg-red-50/20">Les candidats accumulent des retards de paiement non détectés. <strong>Pertes estimées : ~1 500 DH / mois.</strong></td>
+                                <td class="p-5 md:p-6 text-slate-900 font-medium bg-brand-50/10">Alertes instantanées. Les candidats paient le reste avant l'examen. <strong>Pertes : 0 DH.</strong></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="p-5 md:p-6 font-bold text-slate-900">Alertes Administratives Véhicules</td>
+                                <td class="p-5 md:p-6 text-slate-600 bg-red-50/20">Oubli de visite technique. <strong>Amendes de police, immobilisation du véhicule = perte sèche.</strong></td>
+                                <td class="p-5 md:p-6 text-slate-900 font-medium bg-brand-50/10">Notifications visuelles 7 jours à l'avance. <strong>Zéro stress légal, zéro amende.</strong></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="p-5 md:p-6 font-bold text-slate-900">Planning des Moniteurs</td>
+                                <td class="p-5 md:p-6 text-slate-600 bg-red-50/20">Double réservation WhatsApp, conflits d'heures, voitures vides ou sur-utilisées.</td>
+                                <td class="p-5 md:p-6 text-slate-900 font-medium bg-brand-50/10">Calendrier croisé. Optimisation totale du carburant et du temps moniteur.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="p-5 md:p-6 font-bold text-slate-900">Acquisition de Candidats</td>
+                                <td class="p-5 md:p-6 text-slate-600 bg-red-50/20">Bouche-à-oreille local uniquement. Invisible pour les jeunes du quartier sur internet.</td>
+                                <td class="p-5 md:p-6 text-slate-900 font-medium bg-brand-50/10">Site web pro inclus : <strong>5 à 15 nouveaux inscrits</strong> générés en ligne par mois.</td>
+                            </tr>
+                            <tr class="bg-slate-900 text-white font-bold">
+                                <td class="p-5 md:p-6 text-base">Bilan Économique Réel</td>
+                                <td class="p-5 md:p-6 text-red-400 bg-red-950/20">Une hémorragie financière invisible d'au moins <strong>2 000 DH à 5 000 DH</strong> par mois.</td>
+                                <td class="p-5 md:p-6 text-emerald-400 bg-brand-950/40 text-base flex items-center gap-1 h-full">
+                                    Rentabilisé dès le 1er mois.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+                
+                <div class="lg:col-span-1" data-aos="fade-right">
+                    <span class="text-brand-600 font-extrabold text-xs uppercase tracking-widest block mb-2">Notre modèle</span>
+                    <h2 class="text-3xl font-bold text-slate-900 leading-tight">Pourquoi sommes-nous si abordables ?</h2>
+                    <p class="text-slate-500 mt-4 text-sm leading-relaxed">
+                        Les anciens logiciels au Maroc coûtent souvent entre 25 000 DH et 100 000 DH. En voyant notre tarif à 1 499 DH/mois, certains cherchent le piège. Il n'y en a pas.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-8" data-aos="fade-left">
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                        <div class="w-10 h-10 bg-brand-100 text-brand-600 rounded-xl flex items-center justify-center font-bold mb-4"><i class="ph-fill ph-cloud text-xl"></i></div>
+                        <h4 class="font-bold text-slate-900 mb-2">100% Cloud (Pas de clé USB)</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Les vieux systèmes obligent un technicien à se déplacer pour installer le logiciel sur votre ordinateur. Nous utilisons des serveurs Cloud : votre compte est créé en 2 minutes en ligne.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                        <div class="w-10 h-10 bg-brand-100 text-brand-600 rounded-xl flex items-center justify-center font-bold mb-4"><i class="ph-fill ph-target text-xl"></i></div>
+                        <h4 class="font-bold text-slate-900 mb-2">Zéro usine à gaz</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Nous ne facturons pas de fonctions inutiles (comme la paperasse gouvernementale changeante). Nous nous concentrons uniquement sur l'argent, les plannings et les voitures.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                        <div class="w-10 h-10 bg-brand-100 text-brand-600 rounded-xl flex items-center justify-center font-bold mb-4"><i class="ph-fill ph-users-three text-xl"></i></div>
+                        <h4 class="font-bold text-slate-900 mb-2">Le modèle SaaS</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Au lieu de faire payer 10 000 DH à une seule auto-école, notre technologie moderne nous permet de facturer un petit montant à des centaines d'écoles. Tout le monde y gagne.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                        <div class="w-10 h-10 bg-brand-100 text-brand-600 rounded-xl flex items-center justify-center font-bold mb-4"><i class="ph-fill ph-shield-check text-xl"></i></div>
+                        <h4 class="font-bold text-slate-900 mb-2">Technologie Laravel</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Développé sur le framework PHP leader au monde, notre logiciel est ultra-optimisé, ne plante pas et coûte très peu en ressources serveurs.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-brand-600 text-center px-4 text-white">
+        <div data-aos="zoom-in" class="max-w-2xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-extrabold mb-6">Prêt à sécuriser votre entreprise ?</h2>
+            <p class="text-brand-100 mb-8 text-lg">Rejoignez la révolution numérique et arrêtez de perdre de l'argent dans des erreurs administratives.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href='contact.html' class="w-full sm:w-auto bg-white text-brand-600 font-bold text-base px-10 py-4 rounded-xl shadow-lg hover:bg-slate-50 transition-all hover:-translate-y-1">
+                    Commencer maintenant
+                </a>
+                <a href='contact.html' class="w-full sm:w-auto border border-brand-400 text-white font-bold text-base px-10 py-4 rounded-xl hover:bg-brand-700 transition-all">
+                    Poser une question
+                </a>
+            </div>
+        </div>
+    </section>
+
+   <footer class="bg-slate-950 text-slate-400 pt-16 pb-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 mb-12">
+                
+                <div class="flex flex-col items-start">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i class="ph-fill ph-steering-wheel text-3xl text-brand-500"></i>
+                        <span class="font-extrabold text-2xl text-white tracking-tight">AutoÉcole<span class="text-brand-500">Pro</span></span>
+                    </div>
+                    <p class="text-sm leading-relaxed max-w-xs">
+                        La solution N°1 au Maroc. Le CRM tout-en-un conçu pour simplifier la gestion, sécuriser vos finances et développer votre auto-école.
+                    </p>
+                </div>
+                
+                <div class="flex flex-col md:items-center">
+                    <h4 class="text-white font-bold mb-6 w-full md:text-center tracking-wide uppercase text-sm">Navigation</h4>
+                    <div class="grid grid-cols-2 gap-x-12 gap-y-3 w-full md:w-auto">
+                        <a href="functionality.html" class="hover:text-brand-400 transition-colors text-sm font-medium">Fonctionnalités</a>
+                        <a href="contact.html" class="hover:text-brand-400 transition-colors text-sm font-medium">Contact</a>
+                        <a href="why-us.html" class="hover:text-brand-400 transition-colors text-sm font-medium">Pourquoi nous ?</a>
+                        <a href="contact.html" class="hover:text-brand-400 transition-colors text-sm font-medium">Connexion</a>
+                        <a href="prices.html" class="hover:text-brand-400 transition-colors text-sm font-medium">Tarifs</a>
+                        <a href="contact.html" class="hover:text-brand-400 transition-colors text-sm font-medium text-brand-400">Réserver une démo</a>
+                        <a href="faq.html" class="hover:text-brand-400 transition-colors text-sm font-medium">FAQ</a>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:items-end">
+                    <h4 class="text-white font-bold mb-6 tracking-wide uppercase text-sm">Suivez-nous</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center hover:bg-brand-600 hover:text-white hover:border-brand-500 transition-all shadow-sm">
+                            <i class="ph-fill ph-facebook-logo text-xl"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center hover:bg-brand-600 hover:text-white hover:border-brand-500 transition-all shadow-sm">
+                            <i class="ph-fill ph-instagram-logo text-xl"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center hover:bg-brand-600 hover:text-white hover:border-brand-500 transition-all shadow-sm">
+                            <i class="ph-fill ph-linkedin-logo text-xl"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center hover:bg-brand-600 hover:text-white hover:border-brand-500 transition-all shadow-sm">
+                            <i class="ph-fill ph-x-logo text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+                <p>© 2026 AutoÉcole Pro. Tous droits réservés.</p>
+                <p class="flex items-center gap-1.5">
+                    Fait avec <i class="ph-fill ph-heart text-brand-500"></i> par <span class="font-bold text-white">DelenWaves</span>.
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
+    <button 
+        x-data="{ showTopBtn: false }"
+        @scroll.window="showTopBtn = (window.pageYOffset > 300)"
+        x-show="showTopBtn" 
+        x-transition:enter="transition ease-out duration-300"
+        x-transition:enter-start="opacity-0 translate-y-10"
+        x-transition:enter-end="opacity-100 translate-y-0"
+        x-transition:leave="transition ease-in duration-300"
+        x-transition:leave-start="opacity-100 translate-y-0"
+        x-transition:leave-end="opacity-0 translate-y-10"
+        @click="window.scrollTo({top: 0, behavior: 'smooth'})"
+        class="fixed bottom-6 right-6 md:bottom-8 md:right-8 w-12 h-12 md:w-14 md:h-14 bg-brand-600 text-white rounded-xl md:rounded-2xl shadow-xl shadow-brand-500/30 flex items-center justify-center hover:bg-brand-700 hover:-translate-y-1 active:scale-95 transition-all z-50 border border-brand-500"
+        aria-label="Retour en haut"
+        x-cloak
+    >
+        <i class="ph-bold ph-arrow-up text-xl md:text-2xl"></i>
+    </button>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true,
+            offset: 100,
+            duration: 700,
+            easing: 'ease-out-cubic',
+        });
+    </script>
+</body>
+</html>
